@@ -1,0 +1,463 @@
+﻿<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Nutrikare | Nutrición y bienestar</title>
+  <meta name="description" content="Nutrikare: nutrición consciente para tu bienestar diario. Hábitos saludables, naturales y a tu medida.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="hero" id="inicio">
+    <nav class="nav">
+      <span class="logo"><span class="logo-icon" aria-hidden="true">🥑</span> Nutrikare</span>
+      <ul class="nav-links">
+        <li><a href="#inicio">Inicio</a></li>
+        <li><a href="#beneficios">Beneficios</a></li>
+        <li><a href="#estudio">Estudio</a></li>
+        <li><a href="#imc">Calculadora IMC</a></li>
+        <li><a href="#nosotros">Nosotros</a></li>
+        <li><a href="#ubicacion">Ubicación</a></li>
+        <li><a href="#contacto">Contacto</a></li>
+      </ul>
+    </nav>
+    <div class="hero-content">
+      <p class="tag">Tu bienestar, natural</p>
+      <h1>Nutrikare</h1>
+      <p class="subtitle">Nutrición consciente para tu bienestar diario. Pequeños hábitos, grandes cambios, con lo mejor de la naturaleza.</p>
+      <a class="btn" href="#imc">Calcula tu IMC</a>
+    </div>
+  </header>
+
+  <main>
+    <section class="section" id="beneficios">
+      <div class="container">
+        <p class="section-label">Lo que ofrecemos</p>
+        <h2>Bienestar que se siente</h2>
+        <p class="section-intro">
+          En Nutrikare creemos en una alimentación simple, real y llena de vida. 
+          Inspirados en lo natural, te acompañamos a cuidar de ti.
+        </p>
+        <div class="cards">
+          <article class="card">
+            <div class="card-icon">🥑</div>
+            <h3>Natural</h3>
+            <p>Ingredientes reales y frescos, como el aguacate, que nutren tu cuerpo de verdad.</p>
+          </article>
+          <article class="card">
+            <div class="card-icon">🌿</div>
+            <h3>Equilibrado</h3>
+            <p>Planes y hábitos pensados para tu ritmo de vida, sin complicaciones.</p>
+          </article>
+          <article class="card">
+            <div class="card-icon">💚</div>
+            <h3>Consciente</h3>
+            <p>Cuidarte también es cuidar lo que te rodea. Bienestar para ti y para tu entorno.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-alt" id="imc">
+      <div class="container">
+        <p class="section-label">Conoce tu cuerpo</p>
+        <h2>Calculadora de IMC</h2>
+        <p class="section-intro">
+          El Índice de Masa Corporal (IMC) te ayuda a conocer si tu peso está en un rango saludable.
+          Ingresa tus datos y la tabla resaltará tu resultado.
+        </p>
+
+        <div class="imc-layout">
+          <div class="imc-calculator">
+            <div class="imc-field">
+              <label for="peso">Peso (kg)</label>
+              <div class="input-wrap">
+                <input type="number" id="peso" min="20" max="300" step="0.1" placeholder="Ej. 70" value="70">
+                <span class="input-unit">kg</span>
+              </div>
+            </div>
+
+            <div class="imc-field">
+              <label for="altura">Estatura (cm)</label>
+              <div class="input-wrap">
+                <input type="number" id="altura" min="100" max="250" step="0.1" placeholder="Ej. 170" value="170">
+                <span class="input-unit">cm</span>
+              </div>
+            </div>
+
+            <button type="button" class="btn btn-primary" id="btn-calcular">Calcular mi IMC</button>
+
+            <div class="imc-result" id="imc-result" aria-live="polite">
+              <p class="imc-result-label">Tu IMC es</p>
+              <div class="imc-result-value" id="imc-valor">24.2</div>
+              <p class="imc-result-category" id="imc-categoria">Peso normal</p>
+              <p class="imc-result-note" id="imc-nota">Tu peso se encuentra dentro del rango saludable.</p>
+            </div>
+          </div>
+
+          <div class="imc-table-wrap">
+            <table class="imc-table">
+              <thead>
+                <tr>
+                  <th>IMC</th>
+                  <th>Categoría</th>
+                  <th>Recomendación</th>
+                </tr>
+              </thead>
+              <tbody id="imc-tabla-body">
+                <tr data-min="0" data-max="18.5">
+                  <td><span class="imc-badge badge-under">Menor a 18.5</span></td>
+                  <td>Bajo peso</td>
+                  <td>Consulta a un profesional para mejorar tu nutrición.</td>
+                </tr>
+                <tr data-min="18.5" data-max="25" class="active-row">
+                  <td><span class="imc-badge badge-normal">18.5 – 24.9</span></td>
+                  <td>Peso normal</td>
+                  <td>¡Muy bien! Mantén hábitos saludables y equilibrados.</td>
+                </tr>
+                <tr data-min="25" data-max="30">
+                  <td><span class="imc-badge badge-over">25 – 29.9</span></td>
+                  <td>Sobrepeso</td>
+                  <td>Pequeños cambios en alimentación y actividad ayudan mucho.</td>
+                </tr>
+                <tr data-min="30" data-max="35">
+                  <td><span class="imc-badge badge-obese">30 – 34.9</span></td>
+                  <td>Obesidad (grado I)</td>
+                  <td>Recomendable acompañamiento nutricional personalizado.</td>
+                </tr>
+                <tr data-min="35" data-max="999">
+                  <td><span class="imc-badge badge-obese2">35 o más</span></td>
+                  <td>Obesidad (grado II+)</td>
+                  <td>Busca orientación profesional para un plan seguro y gradual.</td>
+                </tr>
+              </tbody>
+            </table>
+            <p class="imc-disclaimer">* El IMC es una referencia general. No reemplaza la valoración de un profesional de la salud.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="estudio">
+      <div class="container">
+        <p class="section-label">Investigación y evidencia</p>
+        <h2>Bioimpedancia en diabetes, riñón y hueso</h2>
+        <p class="section-intro">
+          En Nutrikare la evidencia científica guía nuestro acompañamiento. La bioimpedancia (BIA) es una
+          técnica rápida, no invasiva y sin radiación que estima la composición corporal: cuánta agua, grasa
+          y músculo hay en el cuerpo, además de una estimación del contenido mineral óseo. En personas con
+          diabetes y enfermedad renal crónica (ERC), estos datos permiten detectar antes la desnutrición, la
+          pérdida de músculo, los desequilibrios de hidratación y los cambios en la salud del hueso.
+        </p>
+
+        <div class="cards">
+          <article class="card">
+            <div class="card-icon">⚡</div>
+            <h3>¿Qué es la bioimpedancia?</h3>
+            <p>
+              Se aplica una corriente eléctrica de muy baja intensidad, imperceptible, y se mide cómo los
+              tejidos se oponen a su paso. A partir de la resistencia y la reactancia se estiman el agua
+              corporal, la masa grasa, la masa muscular, una aproximación al contenido mineral óseo y el
+              ángulo de fase, un indicador de la integridad de las células.
+            </p>
+          </article>
+          <article class="card">
+            <div class="card-icon">🩸</div>
+            <h3>Diabetes y composición corporal</h3>
+            <p>
+              La diabetes tipo 2 altera la distribución de la grasa y favorece la pérdida de músculo. La grasa
+              visceral y un peor estado nutricional se asocian con mayor probabilidad de enfermedad renal
+              diabética, la principal causa de ERC en el mundo.
+            </p>
+          </article>
+          <article class="card">
+            <div class="card-icon">🫘</div>
+            <h3>Salud renal</h3>
+            <p>
+              En la ERC y la diálisis son frecuentes la desnutrición, la sarcopenia y la sobrehidratación.
+              La bioimpedancia ayuda a estimar el estado de hidratación y la masa muscular, y el ángulo de
+              fase se relaciona con el riesgo de complicaciones y mortalidad.
+            </p>
+          </article>
+        </div>
+
+        <div class="bone-panel">
+          <div class="bone-icon" aria-hidden="true">🦴</div>
+          <div class="bone-content">
+            <h3>También incluye una lectura del hueso</h3>
+            <p>
+              Además de grasa, músculo y agua, la bioimpedancia estima el <strong>contenido mineral óseo
+              (CMO)</strong>, una referencia del componente mineral del esqueleto. En personas con diabetes y
+              ERC el hueso puede verse afectado por la glucosa elevada, los cambios hormonales y el manejo del
+              calcio y el fósforo, por lo que conviene seguirlo junto con los análisis.
+            </p>
+            <p>
+              Es importante saber que esta estimación <strong>no mide la densidad ósea ni diagnostica
+              osteoporosis</strong>: para eso se utiliza la densitometría (DEXA). La bioimpedancia sirve como
+              orientación y para vigilar tendencias, no como prueba única.
+            </p>
+          </div>
+        </div>
+
+        <h3 class="study-subtitle">Lo que muestra la evidencia</h3>
+        <p>
+          Los estudios revisados coinciden en tres ideas: la diabetes empeora el perfil nutricional de los
+          pacientes renales, la bioimpedancia detecta cambios que el peso o el IMC no ven, y el ángulo de
+          fase es un marcador útil para el seguimiento.
+        </p>
+
+        <div class="stats-grid">
+          <div class="stat">
+            <span class="stat-value">51,7 %</span>
+            <p>de malnutrición moderada o grave en pacientes en hemodiálisis con diabetes; en quienes no tienen diabetes fue del 38,2 %.</p>
+          </div>
+          <div class="stat">
+            <span class="stat-value stat-value-sm">5,5° vs 6,9°</span>
+            <p>de ángulo de fase en hemodiálisis: más bajo en personas con diabetes que sin ella, señal de menor masa celular y peor estado nutricional.</p>
+          </div>
+          <div class="stat">
+            <span class="stat-value">×3,43</span>
+            <p>más probabilidad de enfermedad renal diabética en adultos con DM2 que combinan alta grasa corporal y malos parámetros nutricionales (IC 95 %: 1,25–9,42).</p>
+          </div>
+          <div class="stat">
+            <span class="stat-value">1,74×</span>
+            <p>más riesgo de mortalidad en hemodiálisis por cada grado que disminuye el ángulo de fase, según un metaanálisis de 32 cohortes.</p>
+          </div>
+        </div>
+        <p class="study-source">
+          Datos de estudios observacionales y revisiones citados al final de la sección. No son resultados de
+          un estudio propio de Nutrikare: son evidencia científica que orienta nuestra práctica.
+        </p>
+
+        <h3 class="study-subtitle">Cómo se lee una bioimpedancia</h3>
+        <div class="imc-table-wrap bio-table-wrap" tabindex="0" role="region" aria-label="Tabla de parámetros de bioimpedancia">
+          <table class="imc-table bio-table">
+            <thead>
+              <tr>
+                <th>Parámetro</th>
+                <th>Qué mide</th>
+                <th>Por qué importa en diabetes y riñón</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>Masa grasa (kg y %)</td>
+                <td>Cantidad y distribución de la grasa, incluida la visceral.</td>
+                <td>La grasa visceral se asocia a resistencia a la insulina y a enfermedad renal diabética.</td>
+              </tr>
+              <tr>
+                <td>Masa muscular / masa magra</td>
+                <td>Tejido muscular y masa libre de grasa.</td>
+                <td>Su descenso orienta a sarcopenia y desgaste proteico-energético.</td>
+              </tr>
+              <tr>
+                <td>Contenido mineral óseo (CMO)</td>
+                <td>Estimación de la masa mineral del esqueleto.</td>
+                <td>Orienta el seguimiento del hueso; se complementa con DEXA y con calcio, fósforo, PTH y vitamina D.</td>
+              </tr>
+              <tr>
+                <td>Agua corporal total (ACT)</td>
+                <td>Nivel general de hidratación.</td>
+                <td>Ayuda a detectar deshidratación o retención de líquidos.</td>
+              </tr>
+              <tr>
+                <td>Agua extracelular / intracelular</td>
+                <td>Distribución del agua entre los compartimentos del cuerpo.</td>
+                <td>Un cociente elevado sugiere sobrehidratación o edema.</td>
+              </tr>
+              <tr>
+                <td>Ángulo de fase (°)</td>
+                <td>Integridad de la membrana celular y masa celular.</td>
+                <td>Más bajo en diabetes y ERC; predice desnutrición y mortalidad.</td>
+              </tr>
+              <tr>
+                <td>Masa celular corporal (MCC)</td>
+                <td>Tejido metabólicamente activo.</td>
+                <td>Valores bajos reflejan pérdida de masa funcional.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="table-scroll-hint">Desliza la tabla hacia los lados para ver todas las columnas.</p>
+        <p class="imc-disclaimer">
+          * La bioimpedancia es una estimación. Su interpretación requiere contexto clínico y personal
+          entrenado; no sustituye una valoración médica o nutricional completa.
+        </p>
+
+        <div class="study-columns">
+          <div class="study-panel">
+            <h3>Nuestro enfoque en Nutrikare</h3>
+            <ul class="study-list">
+              <li>Medimos en condiciones estandarizadas: en ayunas, con la vejiga vacía y sin ejercicio intenso previo.</li>
+              <li>Interpretamos el resultado junto con el peso, la cintura, los análisis (glucosa, HbA1c, albúmina, creatinina/TFG), la medicación y el esquema de diálisis.</li>
+              <li>Damos prioridad a la evolución en el tiempo: cada persona es su propia referencia, más que una cifra aislada.</li>
+              <li>Coordinamos con el equipo de nefrología y endocrinología; el plan ajusta proteínas, sodio, potasio, fósforo y líquidos según la función renal.</li>
+              <li>Revisamos la salud ósea con el contenido mineral estimado y, cuando hay riesgo, con calcio, fósforo, PTH, vitamina D y densitometría (DEXA).</li>
+              <li>Derivamos cuando aparecen señales de alarma: pérdida de peso no intencionada, baja masa muscular, ángulo de fase bajo o sobrehidratación.</li>
+            </ul>
+          </div>
+          <aside class="study-alert">
+            <h3>Precauciones y límites</h3>
+            <ul class="study-list">
+              <li>La bioimpedancia estima; no diagnostica por sí sola.</li>
+              <li>La hidratación altera la medición: en edema o diálisis los resultados deben interpretarse con cautela.</li>
+              <li>No se recomienda en personas con marcapasos u otros dispositivos electrónicos implantados.</li>
+              <li>La estimación de masa ósea no equivale a una densitometría ni mide la densidad del hueso.</li>
+              <li>No sustituye a la valoración clínica ni a técnicas como la DEXA.</li>
+              <li>Las ecuaciones deben ser adecuadas a la población estudiada (ERC, diálisis, obesidad).</li>
+            </ul>
+          </aside>
+        </div>
+
+        <div class="study-references">
+          <h3>Referencias</h3>
+          <ol>
+            <li>
+              Villegas Jiménez V, Palomar Ceballos C, Romano-Andrioni B, et al. Prevalencia de malnutrición
+              en personas en hemodiálisis: influencia de la diabetes y del método de valoración utilizado.
+              <em>Enferm Nefrol.</em> 2026;29(2).
+              <a href="https://doi.org/10.37551/S2254-28842026016" target="_blank" rel="noopener">doi:10.37551/S2254-28842026016</a>
+            </li>
+            <li>
+              He A, Shi C, Wu X, et al. Clusters of body fat and nutritional parameters are strongly
+              associated with diabetic kidney disease in adults with type 2 diabetes.
+              <em>Diabetes Ther.</em> 2024;15(1):201–214.
+              <a href="https://doi.org/10.1007/s13300-023-01502-5" target="_blank" rel="noopener">doi:10.1007/s13300-023-01502-5</a>
+            </li>
+            <li>
+              Guo Y, Zhang M, Ye T, et al. Application of bioelectrical impedance analysis in nutritional
+              management of patients with chronic kidney disease.
+              <em>Nutrients.</em> 2023;15(18):3941.
+              <a href="https://doi.org/10.3390/nu15183941" target="_blank" rel="noopener">doi:10.3390/nu15183941</a>
+            </li>
+            <li>
+              Barril G, Nogueira A. La bioimpedancia como herramienta útil para el estudio de hidratación y
+              composición corporal en pacientes con enfermedad renal crónica.
+              <em>Nutr Hosp.</em> 2022;39(5).
+              <a href="https://doi.org/10.20960/nh.04469" target="_blank" rel="noopener">doi:10.20960/nh.04469</a>
+            </li>
+          </ol>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-about" id="nosotros">
+      <div class="about-overlay">
+        <div class="container about-content">
+          <p class="section-label section-label-light">Sobre Nutrikare</p>
+          <h2>Lo natural es nuestro camino</h2>
+          <p>
+            Nutrikare nace de la idea de que comer bien no tiene que ser difícil. 
+            Promovemos una relación sana con la comida, basada en productos naturales, 
+            color y energía para tu día a día.
+          </p>
+          <ul class="check-list">
+            <li><span class="check">✔</span> Hábitos saludables y sostenibles</li>
+            <li><span class="check">✔</span> Enfoque natural y cercano</li>
+            <li><span class="check">✔</span> Bienestar integral para tu vida</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-alt" id="ubicacion">
+      <div class="container">
+        <p class="section-label">Visítanos</p>
+        <h2>Ubicación del consultorio</h2>
+        <p class="section-intro">
+          Estamos en Ixtapaluca, Estado de México. Puedes venir con cita previa o escribirnos para
+          confirmar disponibilidad y horarios antes de tu visita.
+        </p>
+
+        <div class="location-layout">
+          <div class="location-card">
+            <div class="location-row">
+              <span class="location-icon" aria-hidden="true">📍</span>
+              <div>
+                <h3>Dirección</h3>
+                <p>
+                  Calle Valentín Gómez Farías 2, Depto 4<br>
+                  Colonia Los Héroes<br>
+                  56585 Ixtapaluca, Estado de México
+                </p>
+              </div>
+            </div>
+
+            <div class="location-row">
+              <span class="location-icon" aria-hidden="true">📞</span>
+              <div>
+                <h3>Teléfono</h3>
+                <p><a href="tel:+525633542579">56 3354 2579</a></p>
+              </div>
+            </div>
+
+            <div class="location-row">
+              <span class="location-icon" aria-hidden="true">🕘</span>
+              <div>
+                <h3>Horario</h3>
+                <p>Atención con cita previa. Confirma tu horario por teléfono.</p>
+              </div>
+            </div>
+
+            <div class="location-actions">
+              <a class="btn btn-primary" href="https://www.google.com/maps/dir/?api=1&amp;destination=19.3292487%2C-98.8726701" target="_blank" rel="noopener">Cómo llegar</a>
+              <a class="btn btn-outline" href="https://maps.app.goo.gl/XVQBLTzNrpg5Gan16" target="_blank" rel="noopener">Ver en Google Maps</a>
+            </div>
+          </div>
+
+          <div class="map-wrap">
+            <iframe
+              class="map-frame"
+              src="https://www.google.com/maps?q=19.3292487,-98.8726701&amp;z=17&amp;hl=es&amp;output=embed"
+              title="Mapa del Consultorio Nutrikare en Ixtapaluca, Estado de México"
+              loading="lazy"
+              referrerpolicy="no-referrer-when-downgrade"
+              allowfullscreen>
+            </iframe>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="contacto">
+      <div class="container contact">
+        <div>
+          <p class="section-label">Contacto</p>
+          <h2>Hablemos</h2>
+          <p>¿Quieres más información o dar el primer paso hacia un estilo de vida más saludable? Escríbenos y te responderemos por WhatsApp.</p>
+          <div class="contact-note">
+            <span class="contact-note-icon">🥑</span>
+            <p><strong>Nutrikare</strong><br>Nutrición que te cuida.</p>
+          </div>
+        </div>
+        <form class="form" id="contact-form">
+          <label for="nombre">Nombre</label>
+          <input type="text" id="nombre" name="nombre" placeholder="Tu nombre" required>
+
+          <label for="telefono">Teléfono (opcional)</label>
+          <input type="tel" id="telefono" name="telefono" placeholder="Tu número de contacto">
+
+          <label for="mensaje">Mensaje</label>
+          <textarea id="mensaje" name="mensaje" rows="4" placeholder="Escribe tu mensaje..." required></textarea>
+
+          <button type="submit" class="btn btn-primary">Enviar por WhatsApp</button>
+          <p class="form-status" id="form-status" aria-live="polite"></p>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <p><span class="footer-brand">🥑 Nutrikare</span> &middot; Nutrición y bienestar &middot; <span id="year"></span></p>
+    <p class="footer-extra">
+      Calle Valentín Gómez Farías 2, Depto 4, Los Héroes, Ixtapaluca, Méx. &middot;
+      <a href="tel:+525633542579">56 3354 2579</a>
+    </p>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
